@@ -1,0 +1,52 @@
+﻿@model IEnumerable<PatiBul.Entity.Entities.Message>
+@{
+    ViewData["Title"] = "Sohbet";
+    var currentUserId = ViewBag.CurrentUserId as string;
+    var otherUser = ViewBag.OtherUser as PatiBul.Entity.Entities.User;
+}
+
+<div class="row justify-content-center mt-4">
+    <div class="col-md-7">
+        <div class="card shadow">
+
+            <div class="card-header bg-danger text-white d-flex align-items-center">
+                <a asp-action="Index" class="btn btn-outline-light btn-sm me-3">←</a>
+                <div class="rounded-circle bg-white text-danger d-flex align-items-center justify-content-center me-2"
+                     style="width:35px; height:35px; font-weight:bold;">
+                    @otherUser?.FullName[0]
+                </div>
+                <strong>@otherUser?.FullName</strong>
+            </div>
+
+            <div class="card-body" style="height:450px; overflow-y:auto; background:#f5f5f5;" id="chatBox">
+                @foreach (var message in Model)
+                {
+                    <div class="d-flex @(message.SenderId == currentUserId ? "justify-content-end" : "justify-content-start") mb-2">
+                        <div class="p-2 rounded" style="max-width:65%; @(message.SenderId == currentUserId ? "background:#dc3545; color:white;" : "background:white;")">
+                            <div>@message.Content</div>
+                            <small style="font-size:10px; opacity:0.7;">@message.SentAt.ToString("HH:mm")</small>
+                        </div>
+                    </div>
+                }
+            </div>
+
+            <div class="card-footer">
+                <form asp-action="Send" method="post">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="receiverId" value="@ViewBag.OtherUserId" />
+                    <div class="d-flex">
+                        <input type="text" name="content" class="form-control me-2" placeholder="Mesaj yaz..." required />
+                        <button type="submit" class="btn btn-danger">Gönder</button>
+                    </div>
+                </form>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script>
+    // Sohbet kutusunu en alta kaydır
+    var chatBox = document.getElementById('chatBox');
+    chatBox.scrollTop = chatBox.scrollHeight;
+</script>

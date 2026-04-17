@@ -1,0 +1,104 @@
+﻿@model PatiBul.Entity.Entities.Dog// sayfanın dog entitsi ile çalışacağını söyler
+
+@{
+    ViewData["Title"] = "Köpek Ekle";//tarayıcı tekmesinde gözüken 
+}
+<div class="row justify-content-center mt-5">
+    <div class="col-md-6">
+        <div class="card shadow">
+            <div class="card bg-danger text-white text-center">
+                <h4>--Köpek Bilgileri--</h4>
+            </div>
+            <div class="card-body">
+                <form asp-action="Create" method="post" enctype="multipart/form-data">
+                    @Html.AntiForgeryToken()
+                    <div asp-validation-summary="All" class="text-danger mb-3"> 
+                        <div class="mb-3">
+                            <label class="form-label">Köpeğin Adı</label>
+                            <input asp-for="Name" class="form-control" placeholder="Köpeğin adını giriniz" />
+                            <span asp-validation-for="Name" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Cinsi</label>
+                            <select asp-for="Breed" class="form-control">
+                                <option value="">-- Cins Seçiniz --</option>
+                                <option>Alman Çoban Köpeği</option>
+                                <option>Beagle</option>
+                                <option>Beagle</option>
+                                <option>Border Collie</option>
+                                <option>Boxer</option>
+                                <option>Bulldog</option>
+                                <option>Chihuahua</option>
+                                <option>Cocker Spaniel</option>
+                                <option>Dalmaçyalı</option>
+                                <option>Doberman</option>
+                                <option>French Bulldog</option>
+                                <option>Golden Retriever</option>
+                                <option>Husky</option>
+                                <option>Kangal</option>
+                                <option>Labrador Retriever</option>
+                                <option>Maltese Terrier</option>
+                                <option>Pomeranian</option>
+                                <option>Poodle</option>
+                                <option>Rottweiler</option>
+                                <option>Shih Tzu</option>
+                                <option>Yorkshire Terrier</option>
+                                <option>Diğer</option>
+                            </select>
+                            <span asp-validation-for="Breed" class="text-danger"></span>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Sağlık Durumu</label>
+                            <select asp-for="HealthStatus" class="form-control">
+                                <option value="">-- Sağlık Durumu Seçiniz --</option>
+                                <option>Sağlıklı</option>
+                                <option>Aşıları Tam</option>
+                                <option>Tedavi Görüyor</option>
+                                <option>Kısırlaştırıldı</option>
+                            </select>
+                            <span asp-validation-for="HealthStatus" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Yavru Sayısı</label>
+                            <input asp-for="LitterSize" type="number" min="0" max="20" class="form-control" placeholder="Daha önce kaç yavru yaptı?" />
+                            <span asp-validation-for="LitterSize" class="text-danger"></span>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Köpek Fotoğrafı (İsteğe Bağlı)</label>
+                            <input type="file" name="imageFile" class="form-control" accept="image/*" />
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Yaşı</label>
+                            <input asp-for="Age" type="number" min="0" max="20" class="form-control" placeholder="Köpeğin yaşını giriniz" />
+                            <span asp-validation-for="Age" class="text-danger"></span>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Cinsiyeti</label>
+                            <select asp-for="Gender" class="form-control">
+                                <option value="">-- Cinsiyet Seçiniz --</option>
+                                <option value="Erkek">Erkek</option>
+                                <option value="Dişi">Dişi</option>
+                            </select>
+                            <span asp-validation-for="Gender" class="text-danger"></span>
+                        </div>
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary">🐾Köpek Ekle</button>
+                        </div>
+
+                        <div class="text-center mt-3">
+                            <a asp-action="Index">Listeye Dön</a>
+                        </div>
+                    </div>
+                </form>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+           

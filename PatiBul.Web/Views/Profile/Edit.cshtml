@@ -1,0 +1,81 @@
+﻿@model PatiBul.Entity.Entities.User
+@{
+    ViewData["Title"] = "Profili Düzenle";
+}
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger alert-dismissible fade show mt-3" role="alert">
+        @TempData["Error"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+<div class="row justify-content-center mt-4">
+    <div class="col-md-6">
+        <div class="card shadow">
+            <div class="card-header bg-danger text-white text-center">
+                <h4 class="mb-0">✏️ Profili Düzenle</h4>
+            </div>
+            <div class="card-body">
+                <form asp-action="Edit" method="post">
+                    @Html.AntiForgeryToken()
+
+                    <h6 class="text-muted mb-3">Kişisel Bilgiler</h6>
+
+                    <div class="mb-3">
+                        <label class="form-label">Ad Soyad</label>
+                        <input name="fullName" value="@Model.FullName" class="form-control" required />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Email</label>
+                        <input name="email" value="@Model.Email" type="email" class="form-control" required />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Şehir</label>
+                        <select name="city" class="form-control">
+                            @foreach (var city in new List<string> {
+                                                        "Adana","Adıyaman","Afyonkarahisar","Ağrı","Amasya","Ankara","Antalya","Artvin",
+                                                        "Aydın","Balıkesir","Bilecik","Bingöl","Bitlis","Bolu","Burdur","Bursa",
+                                                        "Çanakkale","Çankırı","Çorum","Denizli","Diyarbakır","Edirne","Elazığ","Erzincan",
+                                                        "Erzurum","Eskişehir","Gaziantep","Giresun","Gümüşhane","Hakkari","Hatay","Isparta",
+                                                        "Mersin","İstanbul","İzmir","Kars","Kastamonu","Kayseri","Kırklareli","Kırşehir",
+                                                        "Kocaeli","Konya","Kütahya","Malatya","Manisa","Kahramanmaraş","Mardin","Muğla",
+                                                        "Muş","Nevşehir","Niğde","Ordu","Rize","Sakarya","Samsun","Siirt","Sinop","Sivas",
+                                                        "Tekirdağ","Tokat","Trabzon","Tunceli","Şanlıurfa","Uşak","Van","Yozgat","Zonguldak",
+                                                        "Aksaray","Bayburt","Karaman","Kırıkkale","Batman","Şırnak","Bartın","Ardahan",
+                                                        "Iğdır","Yalova","Karabük","Kilis","Osmaniye","Düzce"
+                                                        })
+                            {
+                                <option selected="@(Model.City == city)">@city</option>
+                            }
+                        </select>
+                    </div>
+
+                    <hr />
+
+                    <h6 class="text-muted mb-3">Şifre Değiştir (İsteğe Bağlı)</h6>
+
+                    <div class="mb-3">
+                        <label class="form-label">Mevcut Şifre</label>
+                        <input name="currentPassword" type="password" class="form-control" placeholder="Mevcut şifrenizi girin" />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Yeni Şifre</label>
+                        <input name="newPassword" type="password" class="form-control" placeholder="Yeni şifrenizi girin" />
+                    </div>
+
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-danger">💾 Kaydet</button>
+                    </div>
+                </form>
+
+                <div class="text-center mt-3">
+                    <a asp-action="Index">← Profile Dön</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

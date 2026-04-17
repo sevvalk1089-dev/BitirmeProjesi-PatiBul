@@ -1,0 +1,133 @@
+﻿@{
+    ViewData["Title"] = "Kayıt Ol";//Sayfanın tarayıcı sekmesinde gözüken başlığı c# kodları yazmak için @{} içine yazılır. ViewData["Title"] ise sayfanın başlığını belirler.
+}
+
+<div class="row justify-content-center mt-5 mb-5 pb-5" >
+    <div class="col-md-5">
+        <div class="card shadow">
+            <div class="card-header bg-danger text-white text-center py-3">
+                <h2 class="mb-0">🐾 PatiBul</h2>
+                <h3>Yeni Hesap Oluştur</h3>
+            </div>
+            <div class="card-body">
+
+                <form asp-action="Register" method="post">
+                    @Html.AntiForgeryToken()
+
+                    <div asp-validation-summary="All" class="text-danger mb-3"></div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Ad Soyad</label>
+                        <input type="text" name="fullName" class="form-control" placeholder="Ad Soyad giriniz" required />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Email</label>
+                        <input type="email" name="email" class="form-control" placeholder="Email giriniz" required />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Şehir</label>
+                        <select name="city" class="form-control" required>
+                            <option value="">-- Şehir Seçiniz --</option>
+                            <option>Adana</option>
+                            <option>Adıyaman</option>
+                            <option>Afyonkarahisar</option>
+                            <option>Ağrı</option>
+                            <option>Amasya</option>
+                            <option>Ankara</option>
+                            <option>Antalya</option>
+                            <option>Artvin</option>
+                            <option>Aydın</option>
+                            <option>Balıkesir</option>
+                            <option>Bilecik</option>
+                            <option>Bingöl</option>
+                            <option>Bitlis</option>
+                            <option>Bolu</option>
+                            <option>Burdur</option>
+                            <option>Bursa</option>
+                            <option>Çanakkale</option>
+                            <option>Çankırı</option>
+                            <option>Çorum</option>
+                            <option>Denizli</option>
+                            <option>Diyarbakır</option>
+                            <option>Edirne</option>
+                            <option>Elazığ</option>
+                            <option>Erzincan</option>
+                            <option>Erzurum</option>
+                            <option>Eskişehir</option>
+                            <option>Gaziantep</option>
+                            <option>Giresun</option>
+                            <option>Gümüşhane</option>
+                            <option>Hakkari</option>
+                            <option>Hatay</option>
+                            <option>Isparta</option>
+                            <option>Mersin</option>
+                            <option>İstanbul</option>
+                            <option>İzmir</option>
+                            <option>Kars</option>
+                            <option>Kastamonu</option>
+                            <option>Kayseri</option>
+                            <option>Kırklareli</option>
+                            <option>Kırşehir</option>
+                            <option>Kocaeli</option>
+                            <option>Konya</option>
+                            <option>Kütahya</option>
+                            <option>Malatya</option>
+                            <option>Manisa</option>
+                            <option>Kahramanmaraş</option>
+                            <option>Mardin</option>
+                            <option>Muğla</option>
+                            <option>Muş</option>
+                            <option>Nevşehir</option>
+                            <option>Niğde</option>
+                            <option>Ordu</option>
+                            <option>Rize</option>
+                            <option>Sakarya</option>
+                            <option>Samsun</option>
+                            <option>Siirt</option>
+                            <option>Sinop</option>
+                            <option>Sivas</option>
+                            <option>Tekirdağ</option>
+                            <option>Tokat</option>
+                            <option>Trabzon</option>
+                            <option>Tunceli</option>
+                            <option>Şanlıurfa</option>
+                            <option>Uşak</option>
+                            <option>Van</option>
+                            <option>Yozgat</option>
+                            <option>Zonguldak</option>
+                            <option>Aksaray</option>
+                            <option>Bayburt</option>
+                            <option>Karaman</option>
+                            <option>Kırıkkale</option>
+                            <option>Batman</option>
+                            <option>Şırnak</option>
+                            <option>Bartın</option>
+                            <option>Ardahan</option>
+                            <option>Iğdır</option>
+                            <option>Yalova</option>
+                            <option>Karabük</option>
+                            <option>Kilis</option>
+                            <option>Osmaniye</option>
+                            <option>Düzce</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Şifre</label>
+                        <input type="password" name="password" class="form-control" placeholder="Şifre giriniz" required />
+                    </div>
+
+                    <button type="submit" class="btn btn-danger btn-lg">Kayıt Ol →</button>
+                </form>
+
+                <div class="card-footer text-center bg-light py-3">
+                    <span class="text-muted">Zaten hesabın var mı?</span>
+                    <a asp-action="Login" class="text-danger fw-bold ms-1">Giriş Yap</a>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>

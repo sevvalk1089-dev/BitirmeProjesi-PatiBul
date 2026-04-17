@@ -1,0 +1,39 @@
+﻿@{
+    ViewData["Title"] = "Giriş Yap";
+}
+
+<div class="row justify-content-center mt-5">
+    <div class="col-md-4">
+        <div class="card shadow border-0">
+            <div class="card-header bg-danger text-white text-center py-3">
+                <h4 class="mb-0">🐾 PatiBul</h4>
+                <small>Hesabına giriş yap</small>
+            </div>
+            <div class="card-body p-4">
+                <form asp-action="Login" method="post">
+                    @Html.AntiForgeryToken()
+                    <div asp-validation-summary="All" class="text-danger mb-3"></div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">📧 Email</label>
+                        <input type="email" name="email" class="form-control" placeholder="Email giriniz" required />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">🔒 Şifre</label>
+                        <input type="password" name="password" class="form-control" placeholder="Şifre giriniz" required />
+                    </div>
+                    <div class="mb-3 form-check">
+                        <input type="checkbox" name="rememberMe" class="form-check-input" id="rememberMe" />
+                        <label class="form-check-label" for="rememberMe">Beni Hatırla</label>
+                    </div>
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-danger btn-lg">Giriş Yap →</button>
+                    </div>
+                </form>
+            </div>
+            <div class="card-footer text-center bg-light py-3">
+                <span class="text-muted">Hesabın yok mu?</span>
+                <a asp-action="Register" class="text-danger fw-bold ms-1">Kayıt Ol</a>
+            </div>
+        </div>
+    </div>
+</div>

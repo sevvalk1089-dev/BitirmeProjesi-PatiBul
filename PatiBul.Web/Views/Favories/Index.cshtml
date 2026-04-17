@@ -1,0 +1,55 @@
+﻿@model IEnumerable<PatiBul.Entity.Entities.Favorite>
+@{
+    ViewData["Title"] = "Favorilerim";
+    var dogs = ViewBag.Dogs as List<PatiBul.Entity.Entities.Dog>;
+}
+
+<div class="row justify-content-center mt-4">
+    <div class="col-md-8">
+        <div class="card shadow">
+            <div class="card-header bg-danger text-white">
+                <h4 class="mb-0">❤️ Favorilerim</h4>
+            </div>
+            <div class="card-body">
+                @if (!Model.Any())
+                {
+                    <div class="alert alert-warning">
+                        Henüz favori köpek eklemediniz.
+                    </div>
+                }
+                else
+                {
+                    <div class="row">
+                        @foreach (var fav in Model)
+                        {
+                            var dog = dogs?.FirstOrDefault(d => d.Id == fav.DogId);
+                            <div class="col-md-4 mb-3">
+                                <div class="card h-100">
+                                    @if (dog?.ImagePath != null)
+                                    {
+                                        <img src="@dog.ImagePath" class="card-img-top" style="height:150px; object-fit:cover;" />
+                                    }
+                                    else
+                                    {
+                                        <div class="text-center py-3" style="background:#f5f5f5;">
+                                            <span style="font-size:50px;">🐾</span>
+                                        </div>
+                                    }
+                                    <div class="card-body">
+                                        <h6 class="card-title">@dog?.Name</h6>
+                                        <p class="card-text text-muted">@dog?.Breed</p>
+                                        <p class="card-text"><small>@dog?.Gender • @dog?.Age yaş</small></p>
+                                    </div>
+                                    <div class="card-footer d-flex gap-2">
+                                        <a asp-controller="Dogs" asp-action="Details" asp-route-id="@fav.DogId" class="btn btn-sm btn-info w-50">Detay</a>
+                                        <a asp-controller="Favorites" asp-action="Remove" asp-route-dogId="@fav.DogId" class="btn btn-sm btn-danger w-50">❤️ Çıkar</a>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>

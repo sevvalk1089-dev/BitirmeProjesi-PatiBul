@@ -1,0 +1,111 @@
+﻿@model IEnumerable<PatiBul.Entity.Entities.Dog>
+@{
+    ViewData["Title"] = "Köpek Ara";
+}
+<div class="card shadow mb-4 mt-3">
+    <div class="card-header bg-danger text-white">
+        <h5 class="mb-0">🔍 Köpek Ara</h5>
+    </div>
+    <div class="card-body">
+        <form asp-action="Index" method="get">
+            <div class="row">
+                <div class="col-md-3">
+                    <label class="form-label">Şehir</label>
+                    <select name="city" class="form-control">
+                        <option value="">-- Tüm Şehirler --</option>
+                        @foreach (var city in ViewBag.Cities)
+                        {
+                            <option>@city</option>
+                        }
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label">Cins</label>
+                    <select name="breed" class="form-control">
+                        <option value="">-- Tüm Cinsler --</option>
+                        @foreach (var breed in ViewBag.Breeds)
+                        {
+                            <option>@breed</option>
+                        }
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label">Cinsiyet</label>
+                    <select name="gender" class="form-control">
+                        <option value="">-- Tümü --</option>
+                        @foreach (var gender in ViewBag.Genders)
+                        {
+                            <option>@gender</option>
+                        }
+                    </select>
+                </div>
+                <div class="col-md-3 d-flex align-items-end">
+                    <button type="submit" class="btn btn-danger w-100">Ara</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<h2 class="mt-3">Köpek Listesi</h2>
+<p>
+    <a asp-action="Create" class="btn btn-danger">+Yeni Köpek Ekle</a>
+</p>
+
+<table class="table table-bordered table-hover">
+    <thead class="table-danger">
+        <tr>
+            <th>Fotoğraf</th>
+            <th>Köpek Adı</th>
+            <th>Cinsi</th>
+            <th>Yaşı</th>
+            <th>Cinsiyeti</th>
+            <th>Sağlık Durumu</th>
+            <th>Yavru Sayısı</th>
+            <th>Sahibi</th>
+            <th>İşlemler</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>
+                    @if (item.ImagePath != null)
+                    {
+                        <img src="@item.ImagePath" width="60" height="60" style="border-radius:50%; object-fit:cover;" />
+                    }
+                    else
+                    {
+                        <span>📷 Yok</span>
+                    }
+                </td>
+                <td>@item.Name</td>
+                <td>@item.Breed</td>
+                <td>@item.Age</td>
+                <td>@item.Gender</td>
+                <td>@item.HealthStatus</td>
+                <td>@item.LitterSize</td>
+                <td>@item.User?.FullName</td>
+                <td>
+                    @if (item.UserId == ViewBag.CurrentUserId)
+                    {
+                        <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-warning">Düzenle</a>
+                        <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-danger">Sil</a>
+                    }
+                    else
+                    {
+                        <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-info">Detay</a>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-warning mt-3">
+        🐾 Maalesef uygun eşleşme bulunamadı. Farklı filtreler deneyin!
+    </div>
+}

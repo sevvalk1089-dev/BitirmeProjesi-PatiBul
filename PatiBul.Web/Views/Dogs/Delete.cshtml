@@ -1,0 +1,30 @@
+﻿@model PatiBul.Entity.Entities.Dog
+@{
+    ViewData["Title"] = "Köpek Sil";
+}
+
+<div class="row justify-content-center mt-5">
+    <div class="col-md-5">
+        <div class="card shadow border-0">
+            <div class="card-header bg-danger text-white text-center py-3">
+                <h4 class="mb-0">🗑️ Köpeği Sil</h4>
+            </div>
+            <div class="card-body text-center p-4">
+                <p class="fs-5">Bu köpeği silmek istediğinize emin misiniz?</p>
+                <h5 class="text-danger fw-bold">@Model.Name</h5>
+                <hr />
+                <table class="table table-borderless text-start">
+                    <tr><th>Adı</th><td>@Model.Name</td></tr>
+                    <tr><th>Cinsi</th><td>@Model.Breed</td></tr>
+                    <tr><th>Yaşı</th><td>@Model.Age</td></tr>
+                    <tr><th>Sağlık Durumu</th><td>@Model.HealthStatus</td></tr>
+                </table>
+                <form asp-action="Delete" method="post">
+                    @Html.AntiForgeryToken()
+                    <button type="submit" class="btn btn-danger me-2">🗑️ Evet, Sil</button>
+                    <a asp-action="Index" class="btn btn-secondary">İptal</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

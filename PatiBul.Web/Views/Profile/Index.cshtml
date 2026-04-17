@@ -1,0 +1,73 @@
+﻿@model PatiBul.Entity.Entities.User
+@{
+    ViewData["Title"] = "Profilim";
+    var dogs = ViewBag.Dogs as List<PatiBul.Entity.Entities.Dog>;
+}
+
+<div class="row justify-content-center mt-4">
+    <div class="col-md-8">
+
+        <div class="card shadow mb-4">
+            <div class="card-header bg-danger text-white text-center">
+                <h4 class="mb-0">👤 Profilim</h4>
+            </div>
+            <div class="card-body text-center">
+                <div class="rounded-circle bg-danger text-white d-flex align-items-center justify-content-center mx-auto mb-3"
+                     style="width:80px; height:80px; font-size:36px;">
+                    @Model.FullName[0]
+                </div>
+                <h4>@Model.FullName</h4>
+                <p class="text-muted">📍 @Model.City</p>
+                <p class="text-muted">✉️ @Model.Email</p>
+                <a asp-action="Edit" class="btn btn-outline-danger">✏️ Profili Düzenle</a>
+            </div>
+        </div>
+
+        
+        <div class="card shadow">
+            <div class="card-header bg-danger text-white d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">🐾 Köpeklerim</h5>
+                <a asp-controller="Dogs" asp-action="Create" class="btn btn-outline-light btn-sm">+ Köpek Ekle</a>
+            </div>
+            <div class="card-body">
+                @if (dogs == null || !dogs.Any())
+                {
+                    <div class="alert alert-warning">
+                        Henüz köpek eklemediniz.
+                    </div>
+                }
+                else
+                {
+                    <div class="row">
+                        @foreach (var dog in dogs)
+                        {
+                            <div class="col-md-4 mb-3">
+                                <div class="card h-100">
+                                    @if (dog.ImagePath != null)
+                                    {
+                                        <img src="@dog.ImagePath" class="card-img-top" style="height:150px; object-fit:cover;" />
+                                    }
+                                    else
+                                    {
+                                        <div class="text-center py-3" style="background:#f5f5f5;">
+                                            <span style="font-size:50px;">🐾</span>
+                                        </div>
+                                    }
+                                    <div class="card-body">
+                                        <h6 class="card-title">@dog.Name</h6>
+                                        <p class="card-text text-muted">@dog.Breed</p>
+                                        <p class="card-text"><small>@dog.Gender • @dog.Age yaş</small></p>
+                                    </div>
+                                    <div class="card-footer">
+                                        <a asp-controller="Dogs" asp-action="Edit" asp-route-id="@dog.Id" class="btn btn-sm btn-warning w-100">Düzenle</a>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                }
+            </div>
+        </div>
+
+    </div>
+</div>

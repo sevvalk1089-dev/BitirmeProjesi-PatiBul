@@ -1,0 +1,92 @@
+﻿@model PatiBul.Entity.Entities.Dog
+@{
+    ViewData["Title"] = "Köpek Düzenle";
+}
+
+<div class="row justify-content-center mt-4">
+    <div class="col-md-6">
+        <div class="card shadow">
+            <div class="card-header bg-danger text-white text-center">
+                <h4 class="mb-0">🐾 Köpek Düzenle</h4>
+            </div>
+            <div class="card-body">
+                <form asp-action="Edit" method="post" enctype="multipart/form-data">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" asp-for="Id" />
+                    <input type="hidden" asp-for="UserId" />
+                    <input type="hidden" asp-for="ImagePath" />
+
+                    <div class="mb-3">
+                        <label class="form-label">Köpeğin Adı</label>
+                        <input asp-for="Name" class="form-control" required />
+                        <span asp-validation-for="Name" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Cinsi</label>
+                        <select asp-for="Breed" class="form-control">
+                            <option value="">-- Cins Seçiniz --</option>
+                            @foreach (var breed in new List<string> {
+                                                        "Alman Çoban Köpeği","Beagle","Border Collie","Boxer","Bulldog",
+                                                        "Chihuahua","Cocker Spaniel","Dalmaçyalı","Doberman","French Bulldog",
+                                                        "Golden Retriever","Husky","Kangal","Labrador Retriever","Maltese Terrier",
+                                                        "Pomeranian","Poodle","Rottweiler","Shih Tzu","Yorkshire Terrier","Diğer"
+                                                        })
+                            {
+                                <option>@breed</option>
+                            }
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Yaşı</label>
+                        <input asp-for="Age" type="number" min="0" max="20" class="form-control" />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Cinsiyeti</label>
+                        <select asp-for="Gender" class="form-control">
+                            <option value="">-- Cinsiyet Seçiniz --</option>
+                            <option>Erkek</option>
+                            <option>Dişi</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Sağlık Durumu</label>
+                        <select asp-for="HealthStatus" class="form-control">
+                            <option value="">-- Sağlık Durumu Seçiniz --</option>
+                            <option>Sağlıklı</option>
+                            <option>Aşıları Tam</option>
+                            <option>Tedavi Görüyor</option>
+                            <option>Kısırlaştırıldı</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Yavru Sayısı</label>
+                        <input asp-for="LitterSize" type="number" min="0" max="20" class="form-control" />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Fotoğraf Güncelle (İsteğe Bağlı)</label>
+                        <input type="file" name="imageFile" class="form-control" accept="image/*" />
+                        @if (Model.ImagePath != null)
+                        {
+                            <img src="@Model.ImagePath" class="mt-2 rounded" style="width:80px; height:80px; object-fit:cover;" />
+                            <small class="text-muted d-block">Mevcut fotoğraf</small>
+                        }
+                    </div>
+
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-danger">💾 Kaydet</button>
+                    </div>
+                </form>
+
+                <div class="text-center mt-3">
+                    <a asp-action="Index">← Listeye Dön</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
